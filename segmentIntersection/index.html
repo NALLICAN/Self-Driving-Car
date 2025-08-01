@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<head>
+    <title>Segment Intersection</title>
+    <style>
+        body{
+            margin: 0;
+            overflow: hidden;
+        }
+    </style>
+</head>
+<body>
+    <canvas id="myCanvas"></canvas>
+    <script>
+        myCanvas.width=window.innerWidth;
+        myCanvas.height=window.innerHeight;
+        const A={x:200,y:150};
+        const B={x:150,y:250};
+        const C={x:50,y:100};
+        const D={x:250,y:200};
+        const ctx=myCanvas.getContext("2d");
+        let t=0;
+        animate();
+
+        function animate(){
+                ctx.clearRect(0,0,myCanvas.width,myCanvas.height);
+                ctx.beginPath();
+                ctx.moveTo(A.x,A.y);
+                ctx.lineTo(B.x,B.y);
+                ctx.moveTo(C.x,C.y);
+                ctx.lineTo(D.x,D.y);
+                ctx.stroke();
+
+                drawDot(A,"A");
+                drawDot(B,"B");
+                drawDot(C,"C");
+                drawDot(D,"D");
+
+                const M={
+                    x:lerp(A.x,B.x,t),
+                    y:lerp(A.y,B.y,t)
+                }
+                drawDot(M,"M");
+                t+=0.005;
+                requestAnimationFrame(animate);
+        }
+        function drawDot(point,label){
+    ctx.beginPath();
+    ctx.fillStyle="white";
+    ctx.arc(point.x,point.y,10,0,Math.PI*2);
+    ctx.fill();
+    
+    ctx.fillStyle="black";
+    ctx.font="16px Arial";
+    ctx.fillText(label,point.x+12,point.y-12);
+}
+
+        function lerp(A,B,t){
+            return A+(B-A)*t;
+        }
+
+
+    </script>
+</body>
